@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+---
+<article class="post">
+  <header class="post-head">
+    <h1>{{ title }}</h1>
+    <p class="meta">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+      {%- if draft %} · <span class="tag">draft</span>{% endif %}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+
+  {%- set newer = collections.posts | getNextCollectionItem %}
+  {%- set older = collections.posts | getPreviousCollectionItem %}
+  {%- if newer or older %}
+  <nav class="post-nav" aria-label="More writing">
+    {%- if older %}<a class="older" href="{{ older.url }}"><span>Older</span>{{ older.data.title }}</a>{% endif %}
+    {%- if newer %}<a class="newer" href="{{ newer.url }}"><span>Newer</span>{{ newer.data.title }}</a>{% endif %}
+  </nav>
+  {%- endif %}
+</article>

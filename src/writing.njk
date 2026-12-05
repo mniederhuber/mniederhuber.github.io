@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+title: Writing
+permalink: /writing/
+---
+
+{%- if collections.posts.length %}
+<section>
+  <h2 class="section-label">Essays</h2>
+  <ul class="post-list">
+    {%- for post in collections.posts | reverse %}
+    <li>
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time>
+      <a href="{{ post.url }}">{{ post.data.title }}</a>
+      {%- if post.data.draft %} <span class="tag">draft</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section>
+  <h2 class="section-label">Published elsewhere</h2>
+  <ul class="press-list">
+    {%- for item in press %}
+    <li>
+      <a href="{{ item.url }}">{{ item.title }}</a>
+      <span class="source">{{ item.outlet }}, {{ item.year }}{% if item.note %} · <i>{{ item.note }}</i>{% endif %}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

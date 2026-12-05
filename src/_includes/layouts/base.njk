@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="identity" href="/">{{ site.title }}</a>
+
+      <nav aria-label="Site">
+        <ul class="nav">
+          {%- for item in site.nav %}
+          {%- set inSection = (page.url == item.url) or (item.url != "/" and page.url.startsWith(item.url)) %}
+          <li>
+            <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif inSection %} class="in-section"{% endif %}>{{ item.label }}</a>
+            {%- if item.url == "/writing/" and collections.posts.length %}
+            <ul class="subnav">
+              {%- for post in collections.posts | reverse | head(6) %}
+              <li><a href="{{ post.url }}"{% if post.url == page.url %} aria-current="page"{% endif %}>{{ post.data.title }}{% if post.data.draft %} <span class="tag">draft</span>{% endif %}</a></li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+      </nav>
+
+      <div class="contact">
+        <span class="email">{{ site.email }}</span>
+        <span class="social">
+          {%- for s in site.social %}<a href="{{ s.url }}">{{ s.label }}</a>{% endfor %}
+        </span>
+      </div>
+    </aside>
+
+    <main id="main">
+      {{ content | safe }}
+    </main>
+  </div>
+</body>
+</html>

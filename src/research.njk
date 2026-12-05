@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+title: Research
+permalink: /research/
+---
+<ol class="pubs">
+  {%- for p in publications %}
+  <li>
+    <span class="year">{{ p.year }}</span>
+    <div>
+      <p class="pub-title">
+        {%- if p.url %}<a href="{{ p.url }}">{{ p.title | safe }}</a>{% else %}{{ p.title | safe }}{% endif -%}
+      </p>
+      <p class="authors">{{ p.authors | safe }}</p>
+      <p class="venue"><i>{{ p.venue }}</i>{% if p.note %} · {{ p.note }}{% endif %}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

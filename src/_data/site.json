@@ -1,0 +1,15 @@
+{
+  "title": "Matt Niederhuber",
+  "description": "Matt Niederhuber, Research Associate at UNC Chapel Hill.",
+  "email": "mniederhuber(at)unc(dot)edu",
+  "nav": [
+    { "label": "bio", "url": "/" },
+    { "label": "research", "url": "/research/" },
+    { "label": "writing", "url": "/writing/" },
+    { "label": "projects", "url": "/projects/" }
+  ],
+  "social": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mniederhuber" },
+    { "label": "GitHub", "url": "https://github.com/mniederhuber" }
+  ]
+}
