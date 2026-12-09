@@ -1,15 +1,28 @@
 [
   {
-    "year": "2025",
-    "authors": "Deng Y, <b>Niederhuber MJ</b>, Zhu Z, Hepperla AJ, Yu L, Hartsell J, Rashid T, Mieczkowski PA, Kelkar H, Simon JM, Zhang Y, Li J, Zhang Y, Jin J, Jones CD, Herring LE, Phanstiel DH, Liu X, Raab JR, Strahl BD, Liu P.",
-    "title": "Lipid Metabolism Regulation by cGAS Transcriptional Activity Controls Tumor Growth and Therapy Response.",
-    "venue": "In Review."
+    "year": "2026",
+    "authors": "Fragola G, Weeks RD, Wolter J, ... <b>Niederhuber MJ</b>, Hepperla AJ, ... Cohen TJ.",
+    "title": "High-content screening identifies dithiocarbamates as a class of chemicals that disrupts TDP-43 proteostasis.",
+    "venue": "bioRxiv"
   },
   {
-    "year": "2025",
-    "authors": "Marjan Mehrab-Mohseni, Kathlyne Jayne B. Bautista, Yusha Liu, Erika E. Maldonado-Rosado, Haofan Zheng, <b>Matthew J Niederhuber</b>, Jonathan D. Rosen, Michell D. Carroll, Brian Velasco, James K. Tsuruta, Jinwook Kim, James S. Marron, Perry D. Haaland, Sandeep K. Kasoji, Piotr A. Mieczkowski, Austin J. Hepperla, Paul A. Dayton, and Samantha G. Pattenden.",
-    "title": "96 sample parallel acoustic fragmentation for high throughput next generation sequencing library preparation.",
-    "venue": "In Review."
+    "year": "2026",
+    "authors": "Deng Y, <b>Niederhuber MJ</b>, Zhu Z, Hepperla AJ, ... Strahl BD, Liu P.",
+    "title": "Nuclear cGAS governs transcription to control lipid metabolism, tumor growth, and therapy response.",
+    "url": "https://doi.org/10.64898/2026.10.05.755686",
+    "venue": "JCI"
+  },
+  {
+    "year": "2026",
+    "authors": "Henry AD, Alwine AL, <b>Niederhuber MJ</b>, Yarlagadda AK, ... Plosa E.",
+    "title": "Integrin α3β1 is required for alveolar-capillary barrier formation through regulation of epithelial differentiation.",
+    "venue": "bioRxiv"
+  },
+  {
+    "year": "2026",
+    "authors": "Mehrab-Mohseni M, Bautista KJB, Liu Y, ... <b>Niederhuber MJ</b>, ... Pattenden SG.",
+    "title": "96-sample parallel acoustic fragmentation for high-throughput next-generation sequencing library preparation.",
+    "venue": "PLOS ONE"
   },
   {
     "year": "2023",
@@ -17,13 +30,6 @@
     "title": "The SWI/SNF nucleosome remodeler constrains enhancer activity during <i>Drosophila</i> wing development.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/37949841/",
     "venue": "Genetics"
-  },
-  {
-    "year": "2021",
-    "authors": "<b>Niederhuber MJ</b>, McKay DJ.",
-    "title": "Mechanisms underlying the control of dynamic regulatory element activity and chromatin accessibility during metamorphosis.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/32979530/",
-    "venue": "COIS"
   },
   {
     "year": "2020",

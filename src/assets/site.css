@@ -182,7 +182,7 @@ section:first-of-type .section-label { margin-top: 0; }
 .post-list time { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .post-list a { font-weight: 600; text-decoration: none; }
 .press-list li { padding: .6rem 0; border-top: 1px solid var(--rule); }
-.press-list a { font-weight: 600; text-decoration: none; display: block; line-height: 1.4; }
+.press-title { font-weight: 600; text-decoration: none; display: block; line-height: 1.4; }
 .press-list .source { font-size: .84rem; color: var(--muted); }
 
 /* Projects */

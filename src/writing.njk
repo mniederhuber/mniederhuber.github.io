@@ -24,7 +24,7 @@ permalink: /writing/
   <ul class="press-list">
     {%- for item in press %}
     <li>
-      <a href="{{ item.url }}">{{ item.title }}</a>
+      {% if item.url %}<a class="press-title" href="{{ item.url }}">{{ item.title }}</a>{% else %}<span class="press-title">{{ item.title }}</span>{% endif %}
       <span class="source">{{ item.outlet }}, {{ item.year }}{% if item.note %} · <i>{{ item.note }}</i>{% endif %}</span>
     </li>
     {%- endfor %}
