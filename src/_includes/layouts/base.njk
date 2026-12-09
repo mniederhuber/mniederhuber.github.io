@@ -6,6 +6,10 @@
   <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ description or site.description }}">
   <link rel="stylesheet" href="/assets/site.css">
+  <script>
+    /* Apply a saved light/dark choice before the page paints (no flash). */
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="shell">
@@ -35,6 +39,7 @@
         <span class="social">
           {%- for s in site.social %}<a href="{{ s.url }}">{{ s.label }}</a>{% endfor %}
         </span>
+        <button class="theme-toggle" type="button" hidden>light mode</button>
       </div>
     </aside>
 
@@ -42,5 +47,25 @@
       {{ content | safe }}
     </main>
   </div>
+  <script>
+    /* Light/dark toggle. Dark is the default. Without JS the button
+       stays hidden and the site stays dark. */
+    (function () {
+      var root = document.documentElement;
+      var btn = document.querySelector(".theme-toggle");
+      var dark = function () {
+        return root.dataset.theme !== "light";
+      };
+      var label = function () { btn.textContent = dark() ? "light mode" : "dark mode"; };
+      btn.addEventListener("click", function () {
+        var next = dark() ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        label();
+      });
+      label();
+      btn.hidden = false;
+    })();
+  </script>
 </body>
 </html>
