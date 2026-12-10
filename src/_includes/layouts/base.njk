@@ -22,13 +22,6 @@
           {%- set inSection = (page.url == item.url) or (item.url != "/" and page.url.startsWith(item.url)) %}
           <li>
             <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif inSection %} class="in-section"{% endif %}>{{ item.label }}</a>
-            {%- if item.url == "/writing/" and collections.posts.length %}
-            <ul class="subnav">
-              {%- for post in collections.posts | reverse | head(6) %}
-              <li><a href="{{ post.url }}"{% if post.url == page.url %} aria-current="page"{% endif %}>{{ post.data.title }}{% if post.data.draft %} <span class="tag">draft</span>{% endif %}</a></li>
-              {%- endfor %}
-            </ul>
-            {%- endif %}
           </li>
           {%- endfor %}
         </ul>
