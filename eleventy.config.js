@@ -22,6 +22,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("head", (arr, n) => (arr || []).slice(0, n));
 
+  // Research page: papers in a group, and papers that match no group
+  eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((x) => x[key] === val));
+  eleventyConfig.addFilter("ungrouped", (pubs, groups) => {
+    const ids = new Set((groups || []).map((g) => g.id));
+    return (pubs || []).filter((p) => !ids.has(p.group));
+  });
+
   return {
     dir: { input: "src", output: "_site" },
     markdownTemplateEngine: "njk",

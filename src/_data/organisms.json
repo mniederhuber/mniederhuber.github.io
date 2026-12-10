@@ -1,0 +1,9 @@
+{
+  "drosophila":     { "emoji":"🪰", "name":"Drosophila" },
+  "mouse":          { "emoji":"🐭", "name":"Mouse" },
+  "ecoli":          { "emoji":"🦠", "name":"E. coli" },
+  "cyanobacteria":  { "emoji":"🌱", "name":"Cyanobacteria" },
+  "human":          { "emoji":"🧍", "name":"Human cells" },
+  "zebrafish":      { "emoji":"🐟", "name":"Zebrafish" },
+  "computational":  { "emoji":"💻", "name":"Methods / computational (no model organism)" }
+}

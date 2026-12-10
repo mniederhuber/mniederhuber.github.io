@@ -4,35 +4,55 @@
     "authors": "Fragola G, Weeks RD, Wolter J, ... <b>Niederhuber MJ</b>, Hepperla AJ, ... Cohen TJ.",
     "title": "High-content screening identifies dithiocarbamates as a class of chemicals that disrupts TDP-43 proteostasis.",
     "url": "https://www.biorxiv.org/content/10.64898/2026.08.14.741835v1.full",
-    "venue": "bioRxiv"
+    "venue": "bioRxiv",
+    "group": "consulting",
+    "organism": [
+      "zebrafish"
+    ]
   },
   {
     "year": "2026",
     "authors": "Deng Y, <b>Niederhuber MJ</b>, Zhu Z, Hepperla AJ, ... Strahl BD, Liu P.",
     "title": "Nuclear cGAS governs transcription to control lipid metabolism, tumor growth, and therapy response.",
     "url": "https://www.jci.org/articles/view/205579",
-    "venue": "JCI"
+    "venue": "JCI",
+    "group": "consulting",
+    "organism": [
+      "human"
+    ]
   },
   {
     "year": "2026",
     "authors": "Henry AD, Alwine AL, <b>Niederhuber MJ</b>, Yarlagadda AK, ... Plosa E.",
     "title": "Integrin α3β1 is required for alveolar-capillary barrier formation through regulation of epithelial differentiation.",
     "url": "https://doi.org/10.64898/2026.10.05.755686",
-    "venue": "bioRxiv"
+    "venue": "bioRxiv",
+    "group": "consulting",
+    "organism": [
+      "mouse"
+    ]
   },
   {
     "year": "2026",
     "authors": "Mehrab-Mohseni M, Bautista KJB, Liu Y, ... <b>Niederhuber MJ</b>, ... Pattenden SG.",
     "title": "96-sample parallel acoustic fragmentation for high-throughput next-generation sequencing library preparation.",
     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0341139",
-    "venue": "PLOS ONE"
+    "venue": "PLOS ONE",
+    "group": "consulting",
+    "organism": [
+      "computational"
+    ]
   },
   {
     "year": "2023",
     "authors": "<b>Niederhuber MJ</b>, Leatham-Jensen M, McKay DJ.",
     "title": "The SWI/SNF nucleosome remodeler constrains enhancer activity during <i>Drosophila</i> wing development.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/37949841/",
-    "venue": "Genetics"
+    "venue": "Genetics",
+    "group": "swisnf",
+    "organism": [
+      "drosophila"
+    ]
   },
   {
     "year": "2020",
@@ -40,34 +60,56 @@
     "title": "Expression of E93 provides an instructive cue to control dynamic enhancer activity and chromatin accessibility during development.",
     "url": "https://dev.biologists.org/content/147/6/dev181909",
     "venue": "Development",
-    "note": "*equal contributors"
+    "note": "*equal contributors",
+    "group": "e93",
+    "organism": [
+      "drosophila"
+    ]
   },
   {
     "year": "2019",
     "authors": "Naydich AD, Nangle SN, Bues JJ, Trivedi D, Nissar N, Inniss MC, <b>Niederhuber MJ</b>, Way JC, Silver PA, Riglar DT.",
     "title": "Synthetic gene circuits enable systems-level biosensor discovery at the host-microbe interface.",
     "url": "http://msystems.asm.org/content/4/4/e00125-19",
-    "venue": "mSystems"
+    "venue": "mSystems",
+    "group": "synbio",
+    "organism": [
+      "ecoli",
+      "mouse"
+    ]
   },
   {
     "year": "2017",
     "authors": "<b>Niederhuber MJ</b>, Lambert TJ, Yapp C, Silver PA, Polka JK.",
     "title": "Superresolution microscopy of the beta-carboxysome reveals a homogenous matrix.",
     "url": "http://www.molbiolcell.org/content/28/20/2734",
-    "venue": "MBoC"
+    "venue": "MBoC",
+    "group": "carboxysome",
+    "organism": [
+      "cyanobacteria"
+    ]
   },
   {
     "year": "2017",
     "authors": "Uyehara CM, Nystrom SL, <b>Niederhuber MJ</b>, Leatham-Jensen M, Ma Y, Buttitta LA, McKay DJ.",
     "title": "Hormone-dependent control of developmental timing through regulation of chromatin accessibility.",
     "url": "http://genesdev.cshlp.org/content/early/2017/05/23/gad.298182.117.short?rss=1",
-    "venue": "Genes and Development"
+    "venue": "Genes and Development",
+    "group": "e93",
+    "organism": [
+      "drosophila"
+    ]
   },
   {
     "year": "2017",
     "authors": "Riglar DT, Giessen TW, Baym M, Kerns JS, <b>Niederhuber MJ</b>, Bronson RT, Kotula JW, Gerber GK, Way JC, Silver PA.",
     "title": "Engineered bacteria can function in the mammalian gut long-term as live diagnostics of inflammation.",
     "url": "https://www.nature.com/articles/nbt.3879",
-    "venue": "Nature Biotechnology"
+    "venue": "Nature Biotechnology",
+    "group": "synbio",
+    "organism": [
+      "ecoli",
+      "mouse"
+    ]
   }
 ]

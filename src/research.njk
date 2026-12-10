@@ -3,8 +3,9 @@ layout: layouts/base.njk
 title: Research
 permalink: /research/
 ---
-<ol class="pubs">
-  {%- for p in publications %}
+{#- Papers grouped by project. Each group: a panel (from _data/researchGroups.json)
+    joined by lines to its papers (publications.json entries with a matching "group"). -#}
+{%- macro paper(p) %}
   <li>
     <span class="year">{{ p.year }}</span>
     <div>
@@ -12,8 +13,35 @@ permalink: /research/
         {%- if p.url %}<a href="{{ p.url }}">{{ p.title | safe }}</a>{% else %}{{ p.title | safe }}{% endif -%}
       </p>
       <p class="authors">{{ p.authors | safe }}</p>
-      <p class="venue"><i>{{ p.venue }}</i>{% if p.note %} · {{ p.note }}{% endif %}</p>
+      <p class="venue"><i>{{ p.venue }}</i>{% if p.note %} · {{ p.note }}{% endif %}
+        {%- for key in p.organism or [] %}{% set o = organisms[key] %}{% if o %}<span class="organism" role="img" aria-label="{{ o.name }}" title="{{ o.name }}">{{ o.emoji }}</span>{% endif %}{% endfor -%}
+      </p>
     </div>
   </li>
-  {%- endfor %}
-</ol>
+{%- endmacro %}
+
+{%- for g in researchGroups %}
+{%- set papers = publications | where("group", g.id) %}
+{%- if papers.length %}
+<section class="rgroup" aria-labelledby="rg-{{ g.id }}">
+  <div class="rpanel">
+    <h2 id="rg-{{ g.id }}">{{ g.title }}</h2>
+    {%- if g.subtitle %}<p class="rpanel-sub">{{ g.subtitle }}</p>{% endif %}
+    {%- if g.blurb %}<p>{{ g.blurb }}</p>{% endif %}
+  </div>
+  <ol class="pubs rpapers">
+    {%- for p in papers %}{{ paper(p) }}{% endfor %}
+  </ol>
+</section>
+{%- endif %}
+{%- endfor %}
+
+{#- Safety net: papers with no group (or an unknown one) still show up. -#}
+{%- set loose = publications | ungrouped(researchGroups) %}
+{%- if loose.length %}
+<section class="rgroup-loose">
+  <ol class="pubs">
+    {%- for p in loose %}{{ paper(p) }}{% endfor %}
+  </ol>
+</section>
+{%- endif %}

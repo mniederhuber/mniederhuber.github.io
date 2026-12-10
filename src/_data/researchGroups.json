@@ -1,0 +1,27 @@
+[
+  {
+    "id": "consulting",
+    "title": "Consulting & collaborations",
+    "subtitle": "BARC, UNC Chapel Hill"
+  },
+  {
+    "id": "swisnf",
+    "title": "SWI/SNF and enhancer control",
+    "subtitle": "PhD, McKay lab, UNC Chapel Hill"
+  },
+  {
+    "id": "e93",
+    "title": "E93 and developmental timing",
+    "subtitle": "PhD, McKay lab, UNC Chapel Hill"
+  },
+  {
+    "id": "synbio",
+    "title": "Engineered gut bacteria",
+    "subtitle": "Silver lab, Harvard Medical School"
+  },
+  {
+    "id": "carboxysome",
+    "title": "The carboxysome",
+    "subtitle": "Silver lab, Harvard Medical School"
+  }
+]
