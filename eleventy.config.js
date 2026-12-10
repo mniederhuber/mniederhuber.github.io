@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 export default function (eleventyConfig) {
   // Static assets copied as-is
   // Only images the site actually uses get published
@@ -28,6 +30,11 @@ export default function (eleventyConfig) {
     const ids = new Set((groups || []).map((g) => g.id));
     return (pubs || []).filter((p) => !ids.has(p.group));
   });
+
+  // Cache-bust: the CSS URL carries a hash of the file, so it only changes when the CSS does
+  eleventyConfig.addGlobalData("cssHash", () =>
+    createHash("sha256").update(readFileSync("src/assets/site.css")).digest("hex").slice(0, 8)
+  );
 
   return {
     dir: { input: "src", output: "_site" },
