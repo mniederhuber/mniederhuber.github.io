@@ -54,10 +54,11 @@ a:hover { color: var(--hover); }
 /* ---------- Layout ---------- */
 .shell {
   display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, var(--measure));
-  max-width: calc(var(--sidebar-w) + var(--measure) + 2 * var(--gutter) + 4rem);
-  margin: 0 auto;
-  padding: 4.5rem 2rem 6rem;
+  /* Left-anchored: the nav sits near the left edge; extra width on big
+     screens goes to the right of the text instead of being split evenly. */
+  grid-template-columns: var(--sidebar-w) minmax(0, calc(var(--measure) + var(--gutter)));
+  margin: 0;
+  padding: 4.5rem 2rem 6rem clamp(1.5rem, 4vw, 4rem);
 }
 
 /* ---------- Sidebar ---------- */
