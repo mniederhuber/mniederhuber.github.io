@@ -1,0 +1,15 @@
+---
+layout: layouts/blog.njk
+title: Blog
+permalink: /blog/
+eleventyImport:
+  collections: ["posts"]
+---
+{#- /blog/ shows the most recent post in full. -#}
+{%- set latest = collections.posts | last %}
+{%- if latest %}
+{%- set p = { title: latest.data.title, date: latest.date, draft: latest.data.draft, body: latest.content, page: latest.page } %}
+{%- include "post-article.njk" %}
+{%- else %}
+<p class="empty">No posts yet.</p>
+{%- endif %}

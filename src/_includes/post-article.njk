@@ -1,0 +1,14 @@
+{#- One blog post. Expects `p` = { title, date, draft, body }. -#}
+<article class="post">
+  <header class="post-head">
+    <h1>{{ p.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ p.date | isoDate }}">{{ p.date | readableDate }}</time>
+      {%- if p.draft %} · <span class="tag">draft</span>{% endif %}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ p.body | safe }}
+  </div>
+</article>

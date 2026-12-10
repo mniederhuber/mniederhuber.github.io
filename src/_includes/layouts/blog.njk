@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+---
+{#- Blog pages: a list of posts on the left, the page on the right.
+    On /blog/ (which shows the latest post) the latest post is highlighted. -#}
+{%- set latest = collections.posts | last %}
+{%- set shownUrl = latest.url if (page.url == "/blog/" and latest) else page.url %}
+<div class="blog">
+  {%- if collections.posts.length %}
+  <nav class="post-sidebar" aria-label="Blog posts">
+    <ul>
+      {%- for post in collections.posts | reverse %}
+      <li><a href="{{ post.url }}"{% if post.url == page.url %} aria-current="page"{% elif post.url == shownUrl %} class="is-shown"{% endif %}>{{ post.data.title }}</a>{% if post.data.draft %} <span class="tag">draft</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {%- endif %}
+
+  <div class="blog-main">
+    {{ content | safe }}
+  </div>
+</div>
