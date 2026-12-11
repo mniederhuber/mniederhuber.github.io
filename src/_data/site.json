@@ -6,7 +6,8 @@
     { "label": "bio", "url": "/" },
     { "label": "research", "url": "/research/" },
     { "label": "writing", "url": "/writing/" },
-    { "label": "projects", "url": "/projects/" }
+    { "label": "projects", "url": "/projects/" },
+    { "label": "cv", "url": "/cv/" }
   ],
   "social": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mniederhuber" },

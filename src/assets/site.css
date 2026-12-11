@@ -372,3 +372,15 @@ main {
   .sidebar { padding-top: 1.5rem; margin-bottom: 2rem; gap: .6rem 1.5rem; }
   .contact { margin-left: 0; }
 }
+
+/* ---------- CV: the PDF shown in the page ---------- */
+main:has(.cv) { max-width: 52rem; }
+.cv-download { margin: 0 0 .75rem; font-size: .9rem; text-align: right; }
+.cv-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8.5 / 11;      /* one letter-size page tall; scroll inside for page 2 */
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+}
