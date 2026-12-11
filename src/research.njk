@@ -3,8 +3,8 @@ layout: layouts/base.njk
 title: Research
 permalink: /research/
 ---
-{#- Papers grouped by project. Each group: a panel (from _data/researchGroups.json)
-    joined by lines to its papers (publications.json entries with a matching "group"). -#}
+{#- Papers grouped by project. Each group: a section header (from _data/researchGroups.json)
+    followed by its papers (publications.json entries with a matching "group"). -#}
 {%- macro paper(p) %}
   <li>
     <span class="year">{{ p.year }}</span>
@@ -24,12 +24,11 @@ permalink: /research/
 {%- set papers = publications | where("group", g.id) %}
 {%- if papers.length %}
 <section class="rgroup" aria-labelledby="rg-{{ g.id }}">
-  <div class="rpanel">
+  <header class="rgroup-head">
     <h2 id="rg-{{ g.id }}">{{ g.title }}</h2>
-    {%- if g.subtitle %}<p class="rpanel-sub">{{ g.subtitle }}</p>{% endif %}
-    {%- if g.blurb %}<p>{{ g.blurb }}</p>{% endif %}
-  </div>
-  <ol class="pubs rpapers">
+    {%- if g.subtitle %}<p class="rgroup-sub">{{ g.subtitle }}</p>{% endif %}
+  </header>
+  <ol class="pubs">
     {%- for p in papers %}{{ paper(p) }}{% endfor %}
   </ol>
 </section>

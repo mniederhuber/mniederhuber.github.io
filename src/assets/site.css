@@ -16,12 +16,9 @@
   --hover:     light-dark(#c0267a, #ff79c6);  /* pink */
   /* Extra colour roles: colourful in light mode, unchanged in dark mode */
   --c-label:   light-dark(#c0267a, #bd93f9);  /* section labels: pink */
-  --c-date:    light-dark(#1b7a3a, #9aa3c8);  /* years and dates: green */
+  --c-date:    light-dark(#000000, #9aa3c8);  /* years and dates: black in light mode */
   --c-link2:   light-dark(#0a7499, #bd93f9);  /* project titles, social links: cyan */
   --c-tag:     light-dark(#a8560a, #bd93f9);  /* draft tags: orange */
-  --panel-bg:   light-dark(#ffffff, #343746);  /* research panels */
-  --panel-line: #6272a4;                       /* research panel border + lines (same in both modes, since the panel flips) */
-  --rpanel-w:   30rem;                         /* research panel width */
   --sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --serif: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
   --sidebar-w: 14.5rem;
@@ -281,85 +278,11 @@ section:first-of-type .section-label { margin-top: 0; }
   .contact .email { display: none; }
 }
 
-/* ---------- Research: project panels joined to their papers ----------
-   Each .rgroup is a panel on the left and its papers on the right. A line
-   runs from the panel to a vertical "spine", with a short tick to each paper.
-   All lines are CSS borders, so they stay aligned at any width. */
-main:has(.rgroup) { max-width: calc(var(--measure) + var(--rpanel-w) + 2.5rem); }
-.rgroup {
-  --join: 1.25rem;            /* height of the panel-to-papers line */
-  --reach: 1.25rem;           /* panel edge to spine */
-  --line: 1.5px solid var(--panel-line);
-  display: grid;
-  /* Panel : papers ≈ 30rem : 40rem at full width, shrinking together;
-     the panel never goes below 15rem. */
-  grid-template-columns: minmax(15rem, 3fr) minmax(0, 4fr);
-  margin-bottom: 3.25rem;
-}
-.rpanel {
-  position: relative;
-  align-self: start;
-  /* Inverted: the panel uses the opposite colour scheme to the page, so
-     every light-dark() colour inside it flips (light panel on the dark
-     site, dark panel on the light site). */
-  color-scheme: light;
-  color: var(--fg);
-  background: var(--panel-bg);
-  border: 0;
-  border-radius: 14px;
-  padding: 1rem 1.15rem 1.1rem;
-  font-size: .9rem;
-  line-height: 1.5;
-}
-:root[data-theme="light"] .rpanel { color-scheme: dark; }
-.rpanel h2 { font-size: 1.02rem; line-height: 1.3; color: var(--accent); margin: 0 0 .15rem; }
-.rpanel h2:last-child { margin-bottom: 0; }
-.rpanel-sub { font-size: .78rem; color: var(--muted); margin: 0 0 .6rem; }
-.rpanel p:last-child { margin: 0; }
-.rpanel::after {               /* panel → spine */
-  content: "";
-  position: absolute;
-  left: 100%;
-  top: var(--join);
-  width: calc(var(--reach) + 1.5px);
-  border-top: var(--line);
-}
-.rpapers {
-  padding-left: calc(var(--reach) * 2);
-  margin-top: calc(var(--join) - .7rem);   /* first title lines up with the join */
-}
-.rpapers > li { position: relative; border-top: 0; padding: .9rem 0; --t: 1.6rem; }
-.rpapers > li:first-child { padding-top: 0; --t: .7rem; }
-.rpapers > li::before {        /* tick: spine → paper */
-  content: "";
-  position: absolute;
-  left: calc(var(--reach) * -1);
-  top: var(--t);
-  width: calc(var(--reach) - .3rem);
-  border-top: var(--line);
-}
-.rpapers > li::after {         /* spine segment */
-  content: "";
-  position: absolute;
-  left: calc(var(--reach) * -1);
-  top: 0;
-  bottom: 0;
-  border-left: var(--line);
-}
-.rpapers > li:first-child::after { top: var(--t); }
-.rpapers > li:last-child::after  { bottom: auto; height: var(--t); }
-.rpapers > li:only-child::after  { display: none; }
-.rgroup-loose { margin-left: calc(max(15rem, 3 / 7 * 100%) + 2.5rem); }
-
-@media (max-width: 760px) {
-  /* Panel on top, papers below, spine dropping from the panel */
-  .rgroup { grid-template-columns: minmax(0, 1fr); }
-  .rpanel::after { display: none; }
-  .rpapers { margin: .75rem 0 0 1rem; padding-left: var(--reach); }
-  .rpapers > li:first-child::after { top: -.75rem; }
-  .rpapers > li:only-child::after { display: block; top: -.75rem; height: calc(.75rem + var(--t)); }
-  .rgroup-loose { margin-left: 0; }
-}
+/* ---------- Research: papers grouped under project headers ---------- */
+.rgroup { margin-bottom: 3rem; }
+.rgroup-head { margin-bottom: 1.1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
+.rgroup-head h2 { font-size: 1.15rem; line-height: 1.3; color: var(--accent); margin: 0; }
+.rgroup-sub { font-size: .85rem; color: var(--muted); margin: .2rem 0 0; }
 
 /* ---------- Blog: post list sidebar ---------- */
 /* Blog pages break out of the centred column: the post list sits at the
